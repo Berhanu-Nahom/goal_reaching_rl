@@ -1,0 +1,21 @@
+# Python Requirements for Goal Reaching Project
+# Most packages are already installed (see PACKAGE_STATUS.md)
+
+# Deep Learning
+torch>=2.0.0
+tensorboard>=2.0.0
+
+# Reinforcement Learning
+gymnasium>=1.0.0
+
+# Scientific Computing (already installed but listed for reference)
+numpy>=1.26.0
+matplotlib>=3.5.0
+pandas>=2.0.0
+
+# Utilities
+pyyaml>=6.0
+tqdm>=4.65.0
+
+# Optional (for better visualizations)
+seaborn>=0.12.0

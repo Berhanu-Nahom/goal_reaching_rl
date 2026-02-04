@@ -1,0 +1,58 @@
+# DQN Hyperparameters Configuration
+
+# Network Architecture
+network:
+  hidden_layers: [256, 256]  # Hidden layer sizes
+  activation: relu            # Activation function
+  
+# Training Hyperparameters
+training:
+  learning_rate: 0.0001       # Adam optimizer learning rate
+  batch_size: 64              # Minibatch size for training
+  gamma: 0.99                 # Discount factor
+  buffer_size: 50000          # Replay buffer capacity
+  update_frequency: 4         # Train network every N steps
+  target_update_freq: 1000    # Update target network every N steps
+  
+# Exploration Strategy
+exploration:
+  epsilon_start: 1.0          # Initial exploration rate
+  epsilon_end: 0.05           # Minimum exploration rate
+  epsilon_decay_episodes: 500 # Linear decay over N episodes
+  
+# Training Schedule
+schedule:
+  max_episodes: 1000          # Total training episodes
+  max_steps_per_episode: 500  # Maximum steps per episode
+  save_frequency: 50          # Save model every N episodes
+  eval_frequency: 10          # Evaluate every N episodes
+  eval_episodes: 5            # Number of evaluation episodes
+  
+# Environment Parameters
+environment:
+  goal_threshold: 0.3         # Distance to consider goal reached (meters)
+  collision_threshold: 0.2    # LiDAR distance to consider collision (meters)
+  lidar_samples: 24           # Number of LiDAR samples to use
+  max_lidar_distance: 3.5     # Maximum LiDAR range (meters)
+  
+# Reward Function
+rewards:
+  goal_reached: 200.0         # Reward for reaching goal
+  collision: -100.0           # Penalty for collision
+  step_penalty: -0.1          # Small penalty per step
+  progress_scale: 50.0        # Scale factor for progress reward
+  
+# Action Space (velocity commands)
+actions:
+  forward:
+    linear_x: 0.15
+    angular_z: 0.0
+  turn_left:
+    linear_x: 0.1
+    angular_z: 0.5
+  turn_right:
+    linear_x: 0.1
+    angular_z: -0.5
+  stop:
+    linear_x: 0.0
+    angular_z: 0.0
